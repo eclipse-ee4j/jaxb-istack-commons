@@ -12,9 +12,10 @@
 [![Build Status](https://github.com/eclipse-ee4j/jaxb-istack-commons/actions/workflows/maven.yml/badge.svg?branch=master)](https://github.com/eclipse-ee4j/jaxb-istack-commons/actions/workflows/maven.yml?branch=master)
 
 iStack Commons is a set of shared Java utility code, Maven plugins, and
-build support used across the Eclipse Implementation of JAXB project. It
-provides common runtime helpers, testing utilities, and tooling (including
-Maven mojos) that the JAXB implementation and related components rely on.
+build support used across the Eclipse Implementation of JAXB, Eclipse
+Metro, Eclipse Jersey and other EE4J projects. It provides common
+runtime helpers, testing utilities, and tooling (including Maven mojos)
+that the projects and related components rely on.
 
 This project is part of the
 [Eclipse Implementation of JAXB](https://projects.eclipse.org/projects/ee4j.jaxb-impl)
