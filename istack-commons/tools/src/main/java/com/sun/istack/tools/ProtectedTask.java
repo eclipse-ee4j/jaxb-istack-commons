@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 1997, 2021 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -85,10 +86,12 @@ public abstract class ProtectedTask extends Task implements DynamicConfigurator 
 
             //close/cleanup all classloaders but the one which loaded this class
             while (cl != null && !ccl.equals(cl)) {
-                try {
-                    ((Closeable) cl).close();
-                } catch (IOException ex) {
-                    throw new BuildException(ex);
+                if (cl instanceof Closeable) {
+                    try {
+                        ((Closeable) cl).close();
+                    } catch (IOException ex) {
+                        throw new BuildException(ex);
+                    }
                 }
                 cl = getParentClassLoader(cl);
             }
