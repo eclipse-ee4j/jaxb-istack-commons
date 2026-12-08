@@ -194,7 +194,11 @@ public class DefaultAuthenticator extends Authenticator {
             int i = authinfo.indexOf(':');
 
             if (i >= 0) {
-                String user = authinfo.substring(0, i);
+                // Both the user name and the password may contain characters that
+                // have to be percent-encoded in a URL (such as '@', ')', '#').
+                // URL-decode them back to their original form, mirroring the
+                // password decoding that was added for issue #1101.
+                String user = URLDecoder.decode(authinfo.substring(0, i), StandardCharsets.UTF_8);
                 String password = authinfo.substring(i + 1);
                 return new AuthInfo(
                         new URL(url.getProtocol(), url.getHost(), url.getPort(), url.getFile()),

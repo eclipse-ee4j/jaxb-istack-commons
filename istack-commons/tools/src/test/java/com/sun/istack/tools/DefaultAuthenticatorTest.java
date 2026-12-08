@@ -132,6 +132,50 @@ public class DefaultAuthenticatorTest {
         }
     }
 
+    @Test
+    public void testJaxWs_1243() throws Exception {
+        // issue #94: a user name containing '@' must be percent-encoded as %40
+        URL url = getResourceAsUrl("com/sun/istack/tools/auth_test.resource");
+        MyAuthenticator ma = createTestAuthenticator();
+
+        try {
+            DefaultAuthenticator da = DefaultAuthenticator.getAuthenticator();
+            assertEquals(getCounter(), 1);
+            assertEquals(ma, da);
+            da.setAuth(new File(url.toURI()), null);
+
+            ma.setRequestingURL("http://server2.myserver.com/userAtExample/MyService/Service.svc?wsdl");
+            PasswordAuthentication pa = da.getPasswordAuthentication();
+            assertEquals(pa.getUserName(), "user@example.com");
+            assertEquals(new String(pa.getPassword()), "password");
+        } finally {
+            DefaultAuthenticator.reset();
+            assertEquals(getCounter(), 0);
+        }
+    }
+
+    @Test
+    public void testJaxWs_1160() throws Exception {
+        // issue #92: a password containing '#' (written as %23 in the auth file)
+        URL url = getResourceAsUrl("com/sun/istack/tools/auth_test.resource");
+        MyAuthenticator ma = createTestAuthenticator();
+
+        try {
+            DefaultAuthenticator da = DefaultAuthenticator.getAuthenticator();
+            assertEquals(getCounter(), 1);
+            assertEquals(ma, da);
+            da.setAuth(new File(url.toURI()), null);
+
+            ma.setRequestingURL("http://server3.myserver.com/hash/MyService/Service.svc?wsdl");
+            PasswordAuthentication pa = da.getPasswordAuthentication();
+            assertEquals(pa.getUserName(), "user3");
+            assertEquals(new String(pa.getPassword()), "pa#ss");
+        } finally {
+            DefaultAuthenticator.reset();
+            assertEquals(getCounter(), 0);
+        }
+    }
+
     private static URL getResourceAsUrl(String resourceName) throws RuntimeException {
         URL input = Thread.currentThread().getContextClassLoader().getResource(resourceName);
         if (input == null) {
