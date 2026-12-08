@@ -365,6 +365,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-enforcer-plugin</artifactId>
+                <inherited>false</inherited>
                 <executions>
                     <execution>
                         <id>enforce-maven</id>
@@ -377,7 +378,7 @@
                                     <version>[${maven.compiler.release},)</version>
                                 </requireJavaVersion>
                                 <requireMavenVersion>
-                                    <version>[3.6.0,)</version>
+                                    <version>[3.9.0,)</version>
                                 </requireMavenVersion>
                             </rules>
                         </configuration>
