@@ -16,7 +16,7 @@
     <parent>
         <artifactId>istack-commons</artifactId>
         <groupId>com.sun.istack</groupId>
-        <version>4.1.3-SNAPSHOT</version>
+        <version>4.1.3</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
