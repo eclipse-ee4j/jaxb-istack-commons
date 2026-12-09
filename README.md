@@ -9,7 +9,7 @@
 
 # iStack Common Utility Code
 
-[![Build Status](https://github.com/eclipse-ee4j/jaxb-istack-commons/actions/workflows/maven.yml/badge.svg?branch=master)](https://github.com/eclipse-ee4j/jaxb-istack-commons/actions/workflows/maven.yml?branch=master)
+[![Build Status](https://github.com/eclipse-ee4j/jaxb-istack-commons/actions/workflows/maven.yml/badge.svg?branch=4.1.x-BRANCH)](https://github.com/eclipse-ee4j/jaxb-istack-commons/actions/workflows/maven.yml?branch=4.1.x-BRANCH)
 
 iStack Commons is a set of shared Java utility code, Maven plugins, and
 build support used across the Eclipse Implementation of JAXB, Eclipse
