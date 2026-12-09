@@ -14,7 +14,11 @@ name: Jakarta IStack Commons
 
 on:
   pull_request:
+    branches:
+      - 4.1.x-BRANCH
   push:
+    branches:
+      - 4.1.x-BRANCH
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
